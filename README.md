@@ -36,6 +36,19 @@ Both columns already used a light barrier (see below) in a patched llama.cpp. Wi
 
 The same library records what RADV sends. `NEOTAP_ARM=<file>` dumps the full command buffers while that file exists, and `tap/tapread.py` decodes them (dispatches, barriers, cache operations, registers per dispatch).
 
+### The two-rows version (experimental)
+
+`tap/neotap_rows2.c` is the same library plus two parts for the *two rows* mode of [Rosetta-Valight's llama.cpp b13494 patch](https://github.com/yuyoi/Rosetta-Valight/tree/main/llama_b13494), where a second token is already on the cards while the first is being finished:
+
+- `NEOTAP_SHADOW=1` moves RADV's command buffers into ordinary memory and pushes the used part to the card at submit. The library can then read and patch them without slow uncached reads.
+- `neotap_nosync(1)`, called by the patched llama.cpp, leaves buffers shared between cards out of the kernel's buffer list. Otherwise the kernel makes one card wait for all queued work of the other. The program must then order the cards itself, as the patch does with semaphores. **Don't call it from a program that doesn't.**
+
+```bash
+gcc -O2 -msse4.1 -shared -fPIC -o libneotap_rows2.so neotap_rows2.c -I/usr/include/libdrm -ldl -lpthread
+```
+
+For everything else use the plain `neotap.c`.
+
 **Careful with `NEOTAP_PLAY`.** It replays captured work on the card with a timestamp after every dispatch, which gives a true per-kernel profile (`kprof.py`, `tline.py`). It writes over the live model's memory and can hang the card. Use it for profiling on a machine you can reset, and stop the program afterwards. Never use it on a server people talk to.
 
 ## What a dispatch costs
