@@ -1,0 +1,43 @@
+vk device 0: AMD Radeon RX 470 Graphics (RADV POLARIS10) vendor 1002 bus 01
+vk device 1: AMD Radeon RX 470 Graphics (RADV POLARIS10) vendor 1002 bus 03
+vk device 2: AMD Radeon RX 470 Graphics (RADV POLARIS10) vendor 1002 bus 04
+vk device 3: AMD Radeon RX 470 Graphics (RADV POLARIS10) vendor 1002 bus 05
+vk device 4: AMD Radeon RX 470 Graphics (RADV POLARIS10) vendor 1002 bus 06
+vk device 5: AMD Radeon RX 470 Graphics (RADV POLARIS10) vendor 1002 bus 07
+# vk: AMD Radeon RX 470 Graphics (RADV POLARIS10), PCI bus 07, timestampPeriod 40.00 ns
+# vk shader: embedded hand-written SPIR-V (532 bytes)
+# reps 30 (median), warmup 3, fence timeout 2 s, buffer 64 uints, 1 workgroup x 64 threads per dispatch
+| path | queue | sync | N | rec us/disp | submit us | wall us/disp | gpu us/disp | result |
+|---|---|---|---|---|---|---|---|---|
+| vk | compute | barrier | 1 | 2.445 | 15.2 | 71.627 | 14.72 | OK 30/30 |
+| vk | compute | barrier | 100 | 0.188 | 26.1 | 7.319 | 4.80 | OK 30/30 |
+| vk | compute | barrier | 1300 | 0.504 | 119.2 | 5.013 | 4.70 | OK 30/30 |
+SUMMARY vk   compute  barrier marginal wall 4.962 us/disp, gpu 4.689 us/disp
+| vk | compute | llama | 1 | 9.387 | 56.2 | 124.899 | 11.68 | OK 30/30 |
+| vk | compute | llama | 100 | 0.777 | 87.8 | 7.254 | 4.76 | OK 30/30 |
+| vk | compute | llama | 1300 | 0.615 | 118.0 | 5.008 | 4.69 | OK 30/30 |
+SUMMARY vk   compute  llama   marginal wall 4.916 us/disp, gpu 4.687 us/disp
+| vk | compute | light | 1 | 8.677 | 53.6 | 133.975 | 11.44 | OK 30/30 |
+| vk | compute | light | 100 | 0.566 | 59.8 | 3.079 | 1.35 | OK 30/30 |
+| vk | compute | light | 1300 | 0.498 | 118.4 | 1.548 | 1.23 | OK 30/30 |
+SUMMARY vk   compute  light   marginal wall 1.446 us/disp, gpu 1.225 us/disp
+| vk | compute | none | 1 | 8.683 | 53.4 | 122.198 | 11.68 | OK 30/30 |
+| vk | compute | none | 100 | 0.284 | 53.2 | 1.306 | 0.21 | WRONG 30/30 (race, expected) |
+| vk | compute | none | 1300 | 0.205 | 61.5 | 0.281 | 0.12 | WRONG 30/30 (race, expected) |
+SUMMARY vk   compute  none    marginal wall 0.187 us/disp, gpu 0.115 us/disp
+| vk | graphics | barrier | 1 | 8.534 | 51.7 | 107.735 | 5.76 | OK 30/30 |
+| vk | graphics | barrier | 100 | 0.632 | 88.6 | 6.869 | 4.61 | OK 30/30 |
+| vk | graphics | barrier | 1300 | 0.485 | 119.1 | 4.916 | 4.59 | OK 30/30 |
+SUMMARY vk   graphics barrier marginal wall 4.836 us/disp, gpu 4.589 us/disp
+| vk | graphics | llama | 1 | 8.504 | 53.7 | 143.617 | 5.76 | OK 30/30 |
+| vk | graphics | llama | 100 | 0.806 | 88.9 | 7.661 | 5.34 | OK 30/30 |
+| vk | graphics | llama | 1300 | 0.650 | 120.3 | 5.634 | 5.32 | OK 30/30 |
+SUMMARY vk   graphics llama   marginal wall 5.527 us/disp, gpu 5.315 us/disp
+| vk | graphics | light | 1 | 8.490 | 53.5 | 144.785 | 5.60 | OK 30/30 |
+| vk | graphics | light | 100 | 0.548 | 59.8 | 2.910 | 1.29 | OK 30/30 |
+| vk | graphics | light | 1300 | 0.481 | 119.5 | 1.560 | 1.24 | OK 30/30 |
+SUMMARY vk   graphics light   marginal wall 1.449 us/disp, gpu 1.232 us/disp
+| vk | graphics | none | 1 | 8.419 | 53.2 | 109.766 | 5.60 | OK 30/30 |
+| vk | graphics | none | 100 | 0.272 | 53.2 | 1.123 | 0.06 | WRONG 30/30 (race, expected) |
+| vk | graphics | none | 1300 | 0.191 | 55.0 | 0.174 | 0.06 | WRONG 30/30 (race, expected) |
+SUMMARY vk   graphics none    marginal wall 0.090 us/disp, gpu 0.054 us/disp

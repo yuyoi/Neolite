@@ -1,0 +1,13 @@
+*.o
+*.so
+*.spv
+bench/vk_bench
+bench/raw_bench
+bench/coh_vk
+bench/coh_raw
+bench/results_*.md
+bench/coh_bus*.md
+bench/replay_bus*.md
+kernel/iq4_raw
+kernel/vk_isa
+__pycache__/

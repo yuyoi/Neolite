@@ -1,0 +1,6 @@
+#version 450
+// Same kernel as shader.s. Optional: if glslc is installed, `make` builds
+// bump.spv from this and vk_bench prefers it over the embedded SPIR-V.
+layout(local_size_x = 64) in;
+layout(std430, set = 0, binding = 0) buffer B { uint d[]; };
+void main() { uint i = gl_GlobalInvocationID.x; d[i] = d[i] + 1u; }
